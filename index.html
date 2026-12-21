@@ -77,7 +77,11 @@ section h2 .q{color:var(--red)}
 .overlay h3{margin:0 0 4px;font-size:clamp(22px,4vw,34px);line-height:1.3;color:var(--red)}
 .overlay p{margin:4px 0 14px;max-width:460px;font-weight:700;font-size:14px}
 .overlay .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-@media(max-width:560px){.overlay p{font-size:12px;margin-bottom:8px}.overlay .btn{padding:8px 14px;font-size:13px}}
+/* スマホではゲーム画面が小さいので、案内はボード全体に重ねて表示する */
+@media(max-width:640px){.screen{position:static}.overlay{border-radius:20px;padding:20px 16px;background:rgba(255,248,176,.97)}
+  .overlay h3{font-size:24px}.overlay p{font-size:14px;margin-bottom:16px}
+  .overlay .row{flex-direction:column;align-items:stretch;width:min(100%,300px)}.overlay .btn{justify-content:center;padding:12px 16px;font-size:16px}
+  .overlay.intro p{display:none}.overlay.intro h3{margin-bottom:18px}}
 /* side: stairs */
 .side{background:var(--w);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:18px}
 .side h3{margin:0 0 10px;font-size:16px}
@@ -365,7 +369,7 @@ function draw(){
   cx.fillStyle="#2b2340";cx.font='700 12px "Zen Kaku Gothic New",sans-serif';cx.textAlign="right";cx.fillText(`ゴールまで ${Math.round((1-pr)*100)}%`,px0-8,hy)}
 /* flow */
 function showOv(title,text,btns){$("ovT").textContent=title;$("ovP").innerHTML=text;$("ovBtns").innerHTML="";
-  btns.forEach(([l,fn,cls])=>{const b=document.createElement("button");b.className="btn "+(cls||"");b.type="button";b.textContent=l;b.onclick=fn;$("ovBtns").appendChild(b)});$("ov").classList.add("show")}
+  btns.forEach(([l,fn,cls])=>{const b=document.createElement("button");b.className="btn "+(cls||"");b.type="button";b.textContent=l;b.onclick=fn;$("ovBtns").appendChild(b)});$("ov").classList.add("show");$("ov").classList.toggle("intro",title==="向上しないで、いられますか？")}
 function shareBtn(text){return["結果を X にポスト",()=>{const u="https://x.com/intent/post?text="+encodeURIComponent(text+" #向上しない")+(location.protocol.startsWith("http")&&self===top?"&url="+encodeURIComponent(location.href.split("#")[0]):"");window.open(u,"_blank","noopener")},"pur"]}
 function saveBest(v){if(v>best){best=v;try{localStorage.setItem(BEST_KEY,best)}catch(e){}}}
 const nm=()=>G.me==="ueda"?"ウエダ":"ナガオ";
@@ -384,7 +388,7 @@ function start(st,me){G.st=st;G.me=me;G.y=300;G.vy=0;G.cam=0;G.lives=3;G.inv=0;G
   $("ov").classList.remove("show");drawHead();say("start",true)}
 function title(){const b=[["ウエダで始める",()=>start(0,"ueda"),"red"],["ナガオで始める",()=>start(0,"nagao"),"pur"]];
   if(best>1&&best<=8)b.push([`STAGE ${best} から`,()=>start(best-1,G.me)]);
-  showOv("向上しないで、いられますか？","放っておくと、社会の要請で人はどんどん上へ向上していきます。<br>「向上しない！」で踏みとどまり、研修や資格試験をよけて旗を目指してください。<br><small>ウエダ：ゆっくり浮いて、ぐっと下がる／ナガオ：浮くのも下がるのも標準</small>",b)}
+  showOv("向上しないで、いられますか？","放っておくと、社会の要請で人はどんどん上へ向上していきます。<br>「向上しない！」で踏みとどまり、研修や資格試験をよけて旗を目指してください。",b)}
 let last=0;
 function loop(ts){const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;if(G.run)update(dt);draw();requestAnimationFrame(loop)}
 $("hit").addEventListener("pointerdown",e=>{e.preventDefault();lift()});
