@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>向上しないとダメですか？ ～東京⇄広島ビジネスパーソンのたわごと～</title>
-<meta name="description" content="広島FMのポッドキャスト「向上しないとダメですか？」のホームページ。落ちていくやる気と戦いながらスキルを上げるミニゲーム付き。">
+<meta name="description" content="広島FMのポッドキャスト「向上しないとダメですか？」のホームページ。社会の要請で浮いていく自分を「向上しない！」で踏みとどまらせるミニゲーム付き。">
 <meta property="og:title" content="向上しないとダメですか？">
 <meta property="og:description" content="自己肯定感低めのウエダと、比較的楽観主義なナガオのたわごトーク。">
 <meta property="og:image" content="logo.jpg">
@@ -154,8 +154,8 @@ footer small{display:block;margin-top:4px;font-weight:500}
 
 <section id="game">
   <div class="wrap">
-    <h2 class="disp">やる気、<span class="q">持ち上げないとダメですか？</span></h2>
-    <p class="lead">放っておくと、やる気はどんどん下へ。ボタンで持ち上げて、締め切りや誘惑を飛び越え、旗までたどり着けばステージクリア。全8ステージ。</p>
+    <h2 class="disp">向上、<span class="q">しないとダメですか？</span></h2>
+    <p class="lead">放っておくと、社会の要請で人はどんどん上へ向上していきます。「向上しない！」ボタンで踏みとどまり、研修や資格試験をよけながら旗までたどり着けばステージクリア。新入社員から定年まで、全8ステージ。</p>
     <div class="game">
       <div class="board" id="board">
         <div class="stagehead">
@@ -166,12 +166,12 @@ footer small{display:block;margin-top:4px;font-weight:500}
           <canvas id="cv" width="800" height="450" aria-label="ゲーム画面"></canvas>
           <div class="overlay show" id="ov"><h3 class="disp" id="ovT"></h3><p id="ovP"></p><div class="row" id="ovBtns"></div></div>
         </div>
-        <button class="hitbtn disp" id="hit" type="button">持ち上げる！</button>
-        <div class="keyhint">スペースキー・↑キー・画面のタップでも持ち上がります</div>
-        <div class="talk"><div class="who nagao" id="who">ナガオ</div><div class="say" id="say">やる気、持ち上げていきましょう！</div></div>
+        <button class="hitbtn disp" id="hit" type="button">向上しない！</button>
+        <div class="keyhint">スペースキー・↓キー・画面のタップでも踏みとどまれます</div>
+        <div class="talk"><div class="who nagao" id="who">ナガオ</div><div class="say" id="say">ほどほどでいきましょう！</div></div>
       </div>
       <aside class="side">
-        <h3>向上の階段</h3>
+        <h3>社会人の階段</h3>
         <div class="stairs" id="stairs"></div>
         <ul class="stlist" id="stlist"></ul>
         <div class="best" id="best"></div>
@@ -231,24 +231,25 @@ const $=id=>document.getElementById(id);
 $("eps").innerHTML=EPS.map(([n,t,d,len,topics,url])=>`<a class="ep" href="${url}" target="_blank" rel="noopener"><div class="meta"><span class="n">${n}</span><span>${d.replace(/-/g,".")}</span><span>${len}</span></div><h3>${t}</h3><p>${topics.replace(/\//g," / ")}</p></a>`).join("");
 
 /* ---------- game ---------- */
-const W=800,H=450,GROUND=400,PX=210,PR=20;
-// [name, hint, speed px/s, gravity, lift, spacing, length, ceiling ratio, both ratio]
+const W=800,H=450,TOPL=50,FLOOR=410,PX=210,PR=20;
+// [name, hint, speed px/s, 上向きの力, 押し戻し, spacing, length, ceiling ratio, both ratio]
 const ST=[
- ["二度寝しない","布団から出るところから",150,820,300,380,2300,0,0],
- ["メールを返す","未読が増える前に",165,860,310,350,2600,.15,0],
- ["会議でひとこと言う","黙っていれば終わる。でも…",180,900,320,330,2900,.3,0],
- ["企画書を書く","白紙のパワポとにらめっこ",195,940,330,315,3200,.35,.15],
- ["プレゼンする","噛んでも気にしない",210,980,340,300,3500,.35,.25],
- ["飛び込み営業","広島弁を武器に",225,1020,350,290,3800,.35,.3],
- ["忘年会の幹事","店選びから乾杯の挨拶まで",240,1060,360,280,4100,.35,.35],
- ["向上の向こう側へ","ここまで来たら、あと少し",260,1100,370,270,4500,.35,.4]];
-const LOW=["締め切り","月曜日","定例会議","未読メール","残業","見積もり","稟議","数字","クレーム","日報"];
-const HIGH=["スマホ","カラムーチョ","昼寝","Ｘ","ドラマ","せいろ","二度寝","丸亀製麺"];
+ ["新入社員","研修だらけの春",150,820,300,380,2300,0,0],
+ ["若手","「そろそろ資格取ったら？」",165,860,310,350,2600,.15,0],
+ ["中堅","後輩ができました",180,900,320,330,2900,.3,0],
+ ["主任に推される","断るのも技術",195,940,330,315,3200,.35,.15],
+ ["管理職を打診される","ほどほどを貫く",210,980,340,300,3500,.35,.25],
+ ["部長候補","目立たず、腐らず",225,1020,350,290,3800,.35,.3],
+ ["役員の目にとまる","ここが踏ん張りどころ",240,1060,360,280,4100,.35,.4],
+ ["定年まであと少し","向上しないまま、逃げ切れ",260,1100,370,270,4500,.35,.4]];
+const LOW=["資格試験","朝活","自己啓発本","1on1","目標設定","英会話","勉強会","Ｅラーニング","読書会","業務改善"];
+const HIGH=["昇進試験","管理職研修","表彰","MBA","海外赴任","社長賞","異動の内示","リーダー研修"];
+const RESTS=["定時退社","昼寝","カラムーチョ","有給","二度寝","せいろ","丸亀製麺"];
 const LINES={
- nagao:{start:["ウエダさん、いきましょう！","やる気、持ち上げていきましょう！"],pass:["いいじゃないですか！","その調子です！","飛んでますよ！","向上してますね"],hit:["ドンマイです！","大丈夫、次いきましょう","痛っ…でもまだいけます"],coffee:["コーヒーどうぞ！","ひと息つきましょう"],low:["まだいけますって！","あとちょっとです！"],clear:["クリアです！向上してますよ","さすがです！"]},
- ueda:{start:["ぼちぼちいきんさい","無理せんでええけえね","まあ、やってみんさいや"],pass:["やるじゃん！ぶちすごいね","ええ感じじゃん","飛んどる飛んどる！","ほんまにすごいわ"],hit:["あー、そういう日もあるけえ","痛かったじゃろ…","まあ、気にしんさんな"],coffee:["コーヒー飲みんさい","ちょっと休んでいきんさい"],low:["無理せんでええんよ","もう帰ってもええんじゃない？","たいぎいよね、わかるよ"],clear:["クリアじゃん！ぶちすごいわ","向上しとるじゃん…ええなあ"]}};
+ nagao:{start:["ウエダさん、向上しないでいきましょう","ほどほどでいきましょう！"],pass:["うまくかわしましたね！","見事なスルーです","全然向上してないですね、いいですよ","その調子で向上しないでください"],hit:["あ、ちょっと向上しちゃいました","ドンマイです、まだ大丈夫","受けちゃいましたね…研修"],rest:["定時で帰りましょう！","いい休憩です"],low:["このままだと出世しちゃいます！","踏みとどまってください！"],clear:["向上しないでクリアです！","さすがです、全然向上してない"]},
+ ueda:{start:["ぼちぼちいきんさい","向上せんでもええけえね","まあ、気楽にやりんさいや"],pass:["ようかわしたね！ぶちすごいわ","ええ感じに向上しとらんじゃん","上手にさぼっとるね","ほんまにうまいわ"],hit:["あー、ちょっと向上してしもうたね","まあ、そういう日もあるけえ","気にしんさんな"],rest:["はよ帰りんさい","ちょっと休んでいきんさい"],low:["出世してしまうよ！","もうちょい踏ん張りんさい"],clear:["クリアじゃん！全然向上しとらんね","ええなあ、そのペース"]}};
 const cv=$("cv"),cx=cv.getContext("2d");
-const G={st:0,run:false,me:"ueda",y:170,vy:0,cam:0,lives:3,inv:0,flap:0,obs:[],items:[],puffs:[],passed:0,t:0,len:2300};
+const G={st:0,run:false,me:"ueda",y:300,vy:0,cam:0,lives:3,inv:0,flap:0,obs:[],items:[],puffs:[],passed:0,t:0,len:2300};
 const BEST_KEY="kojo-best";
 let best=0;try{best=+localStorage.getItem(BEST_KEY)||0}catch(e){}
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -259,30 +260,30 @@ function fit(){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixe
 addEventListener("resize",fit);
 function build(){const s=ST[G.st];G.obs=[];G.items=[];G.len=s[6];let x=650,i=0;
   while(x<G.len-260){const w=rnd(54,68),r=Math.random();
-    if(r<s[8]){const gap=rnd(185,215)-G.st*5,mid=rnd(150,GROUND-110);
-      G.obs.push({x,w,top:false,h:GROUND-(mid+gap/2),lab:pick(LOW)},{x,w,top:true,h:mid-gap/2,lab:pick(HIGH)});}
-    else if(r<s[8]+s[7]){G.obs.push({x,w,top:true,h:rnd(110,215+G.st*6),lab:pick(HIGH)})}
-    else{G.obs.push({x,w,top:false,h:rnd(70,170+G.st*12),lab:pick(LOW)})}
-    if(++i%4===0)G.items.push({x:x+s[5]/2,y:rnd(110,250),got:false});
+    if(r<s[8]){const gap=rnd(180,205)-G.st*4,mid=rnd(TOPL+105,FLOOR-105);
+      G.obs.push({x,w,top:false,h:FLOOR-(mid+gap/2),lab:pick(LOW)},{x,w,top:true,h:mid-gap/2-TOPL,lab:pick(HIGH)});}
+    else if(r<s[8]+s[7]){G.obs.push({x,w,top:true,h:rnd(70,150+G.st*8),lab:pick(HIGH)})}
+    else{G.obs.push({x,w,top:false,h:rnd(90,190+G.st*8),lab:pick(LOW)})}
+    if(++i%4===0)G.items.push({x:x+w/2+s[5]*.42-PX,y:rnd(TOPL+110,FLOOR-90),got:false,lab:pick(RESTS)});
     x+=s[5]*rnd(.85,1.25)}}
 function drawSide(){
   $("stairs").innerHTML=ST.map((s,i)=>`<div class="${i<G.st?"done":i===G.st?"now":""}" style="height:${18+i*11}%"></div>`).join("");
   $("stlist").innerHTML=ST.map((s,i)=>`<li class="${i<G.st?"done":i===G.st?"now":""}"><span>${i<G.st?"✓":i+1}</span><span>${s[0]}</span></li>`).join("");
   $("best").textContent=best?`これまでの最高：${best>8?"全ステージクリア":"STAGE "+best}`:""}
 function drawHead(){const n=Math.min(G.st,ST.length-1);$("stNo").textContent=`STAGE ${n+1} / ${ST.length}`;$("stName").textContent=ST[n][0];$("stHint").textContent=ST[n][1];drawSide()}
-function lift(){if(!G.run)return;G.vy=-ST[G.st][4];G.flap=.18;for(let k=0;k<3;k++)G.puffs.push({x:PX-8+rnd(-6,6),y:G.y+18,vx:-rnd(40,90),vy:rnd(20,60),t:.5})}
+function lift(){if(!G.run)return;G.vy=ST[G.st][4];G.flap=.18;for(let k=0;k<3;k++)G.puffs.push({x:PX-8+rnd(-6,6),y:G.y-30,vx:-rnd(40,90),vy:-rnd(20,60),t:.5})}
 function hurt(){if(G.inv>0)return;G.lives--;G.inv=1.3;say(G.lives===1?"low":"hit",true);if(G.lives<=0)fail()}
-function hitRect(o){const top=o.top?0:GROUND-o.h,bot=o.top?o.h:GROUND;
+function hitRect(o){const top=o.top?TOPL:FLOOR-o.h,bot=o.top?TOPL+o.h:FLOOR;
   const ox=o.x-G.cam;const nx=Math.max(ox,Math.min(PX,ox+o.w)),ny=Math.max(top,Math.min(G.y,bot));
   return (PX-nx)**2+(G.y-ny)**2<(PR-3)**2}
 function update(dt){const s=ST[G.st];G.t+=dt;
-  const g=G.t<1?s[3]*.35:s[3];G.vy=Math.min(G.vy+g*dt,520);G.y+=G.vy*dt;G.cam+=s[2]*dt;
-  if(G.y<PR+4){G.y=PR+4;G.vy=Math.max(G.vy,0)}
-  if(G.y>GROUND-PR){G.y=GROUND-PR;G.vy=-s[4]*1.25;hurt()}
+  const g=G.t<1?s[3]*.35:s[3];G.vy=Math.max(G.vy-g*dt,-520);G.y+=G.vy*dt;G.cam+=s[2]*dt;
+  if(G.y>FLOOR-PR-4){G.y=FLOOR-PR-4;G.vy=Math.min(G.vy,0)}
+  if(G.y<TOPL+PR){G.y=TOPL+PR;G.vy=s[4]*1.25;hurt()}
   if(G.inv>0)G.inv-=dt;if(G.flap>0)G.flap-=dt;
-  for(const o of G.obs){if(G.run&&hitRect(o)){hurt();G.vy=o.top?120:-s[4]}
+  for(const o of G.obs){if(G.run&&hitRect(o)){hurt();G.vy=o.top?s[4]:-120}
     if(!o.passed&&o.x+o.w-G.cam<PX&&!o.top){o.passed=1;if(++G.passed%3===0)say("pass")}}
-  for(const it of G.items)if(!it.got&&Math.abs(it.x-G.cam)<24&&Math.abs(it.y-G.y)<30){it.got=true;if(G.lives<3)G.lives++;say("coffee",true)}
+  for(const it of G.items)if(!it.got&&Math.abs(it.x-G.cam)<24&&Math.abs(it.y-G.y)<30){it.got=true;if(G.lives<3)G.lives++;say("rest",true)}
   for(const p of G.puffs){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt}G.puffs=G.puffs.filter(p=>p.t>0);
   if(G.run&&G.cam>=G.len)clearStage()}
 /* drawing */
@@ -324,39 +325,42 @@ function draw(){
   // parallax blobs
   cx.fillStyle="#dfe2f6";for(let i=-1;i<6;i++){const bx=((i*260-G.cam*.15)%1560+1560)%1560-260;cx.beginPath();cx.ellipse(bx,90+(i%3)*50,120,60,0,0,7);cx.fill()}
   // skyline
-  cx.fillStyle="#e6e3c8";const off=G.cam*.4;for(let i=Math.floor(off/70)-1;i<Math.floor(off/70)+14;i++){const h=60+((i*97)%7)*18,x=i*70-off;cx.fillRect(x,GROUND-h,58,h)}
+  cx.fillStyle="#e6e3c8";const off=G.cam*.4;for(let i=Math.floor(off/70)-1;i<Math.floor(off/70)+14;i++){const h=60+((i*97)%7)*18,x=i*70-off;cx.fillRect(x,FLOOR-h,58,h)}
   // obstacles
   for(const o of G.obs){const ox=o.x-G.cam; if(ox>W+40||ox+o.w<-40)continue;
-    const y=o.top?-6:GROUND-o.h,h=o.top?o.h+6:o.h;
+    const y=o.top?TOPL-8:FLOOR-o.h,h=o.top?o.h+8:o.h+8;
     cx.fillStyle=o.top?"#763e89":"#fff";cx.strokeStyle="#2b2340";cx.lineWidth=3;rr(ox,y,o.w,h,10);cx.fill();cx.stroke();
-    vtext(o.lab,ox+o.w/2,o.top?4:GROUND-o.h+4,o.top?o.h-4:GROUND-4,o.top?"#fff":"#f53636")}
-  // coffee
-  for(const it of G.items){if(it.got)continue;const ix=it.x-G.cam+PX;if(ix<-30||ix>W+30)continue;
-    cx.strokeStyle="#2b2340";cx.lineWidth=2.5;cx.fillStyle="#fff";rr(ix-11,it.y-8,20,20,4);cx.fill();cx.stroke();
-    cx.beginPath();cx.arc(ix+11,it.y+2,5,-1.3,1.3);cx.stroke();cx.fillStyle="#97673a";cx.fillRect(ix-8,it.y-5,14,5);
-    cx.beginPath();cx.moveTo(ix-4,it.y-12);cx.quadraticCurveTo(ix-8,it.y-18,ix-3,it.y-24);cx.moveTo(ix+3,it.y-12);cx.quadraticCurveTo(ix-1,it.y-18,ix+4,it.y-24);cx.stroke()}
+    vtext(o.lab,ox+o.w/2,o.top?TOPL+4:FLOOR-o.h+4,o.top?TOPL+o.h-4:FLOOR-4,o.top?"#fff":"#f53636")}
+  // rest items (定時退社など)
+  for(const it of G.items){if(it.got)continue;const ix=it.x-G.cam+PX;if(ix<-60||ix>W+60)continue;
+    cx.font='700 14px "Zen Kaku Gothic New",sans-serif';const tw=cx.measureText(it.lab).width+20;
+    cx.strokeStyle="#2b2340";cx.lineWidth=2.5;cx.fillStyle="#fff";rr(ix-tw/2,it.y-15,tw,30,15);cx.fill();cx.stroke();
+    heart(ix-tw/2+2,it.y-24,.7,true);
+    cx.fillStyle="#2b2340";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(it.lab,ix,it.y+1)}
   // goal flag
-  const fx=G.len-G.cam+PX;if(fx<W+60){cx.strokeStyle="#2b2340";cx.lineWidth=4;cx.beginPath();cx.moveTo(fx,GROUND);cx.lineTo(fx,GROUND-200);cx.stroke();
-    cx.fillStyle="#f53636";cx.beginPath();cx.moveTo(fx,GROUND-200);cx.lineTo(fx+86,GROUND-178);cx.lineTo(fx,GROUND-156);cx.closePath();cx.fill();cx.lineWidth=2.5;cx.stroke();
-    cx.fillStyle="#fff";cx.font='16px "Dela Gothic One",sans-serif';cx.textAlign="left";cx.textBaseline="middle";cx.fillText("クリア",fx+6,GROUND-178)}
-  // swamp
-  cx.fillStyle="#c0c6ec";cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=20)cx.lineTo(x,GROUND+4+Math.sin((x+G.cam)*.05)*4);cx.lineTo(W,H);cx.closePath();cx.fill();
-  cx.strokeStyle="#2b2340";cx.lineWidth=3;cx.beginPath();for(let x=0;x<=W;x+=20)cx[x?"lineTo":"moveTo"](x,GROUND+4+Math.sin((x+G.cam)*.05)*4);cx.stroke();
-  cx.fillStyle="rgba(43,35,64,.35)";cx.font='700 15px "Zen Kaku Gothic New",sans-serif';cx.textAlign="center";
-  for(let i=0;i<5;i++){const x=((i*200-G.cam)%1000+1000)%1000-100;cx.fillText("やる気ゼロの沼",x,GROUND+32)}
+  const fx=G.len-G.cam+PX;if(fx<W+60){const fl=G.st===ST.length-1?"定年":"クリア";cx.strokeStyle="#2b2340";cx.lineWidth=4;cx.beginPath();cx.moveTo(fx,FLOOR);cx.lineTo(fx,FLOOR-200);cx.stroke();
+    cx.fillStyle="#f53636";cx.beginPath();cx.moveTo(fx,FLOOR-200);cx.lineTo(fx+86,FLOOR-178);cx.lineTo(fx,FLOOR-156);cx.closePath();cx.fill();cx.lineWidth=2.5;cx.stroke();
+    cx.fillStyle="#fff";cx.font='16px "Dela Gothic One",sans-serif';cx.textAlign="left";cx.textBaseline="middle";cx.fillText(fl,fx+6,FLOOR-178)}
+  // 出世コース（上端）
+  cx.fillStyle="#763e89";cx.beginPath();cx.moveTo(0,0);for(let x=0;x<=W;x+=20)cx.lineTo(x,TOPL-4+Math.sin((x+G.cam)*.05)*4);cx.lineTo(W,0);cx.closePath();cx.fill();
+  cx.strokeStyle="#2b2340";cx.lineWidth=3;cx.beginPath();for(let x=0;x<=W;x+=20)cx[x?"lineTo":"moveTo"](x,TOPL-4+Math.sin((x+G.cam)*.05)*4);cx.stroke();
+  cx.fillStyle="rgba(255,255,255,.8)";cx.font='700 15px "Zen Kaku Gothic New",sans-serif';cx.textAlign="center";cx.textBaseline="middle";
+  for(let i=0;i<5;i++){const x=((i*200-G.cam)%1000+1000)%1000-100;cx.fillText("↑ 出世コース ↑",x,TOPL/2-2)}
+  // 床
+  cx.fillStyle="#c0c6ec";cx.fillRect(0,FLOOR,W,H-FLOOR);cx.strokeStyle="#2b2340";cx.lineWidth=3;cx.beginPath();cx.moveTo(0,FLOOR);cx.lineTo(W,FLOOR);cx.stroke();
   // puffs
   for(const p of G.puffs){cx.fillStyle=`rgba(255,255,255,${p.t*1.6})`;cx.strokeStyle=`rgba(43,35,64,${p.t})`;cx.lineWidth=1.5;cx.beginPath();cx.arc(p.x,p.y,5+(.5-p.t)*10,0,7);cx.fill();cx.stroke()}
-  // player (tilted down-right when falling)
-  const ang=Math.max(-.35,Math.min(.9,G.vy/520));
+  // player (浮いていくと少し仰向けに)
+  const ang=Math.max(-.6,Math.min(.35,G.vy/700));
   person(PX,G.y,ang,G.me,G.flap,G.inv>0);
   // HUD
-  cx.fillStyle="rgba(255,255,255,.85)";cx.strokeStyle="#2b2340";cx.lineWidth=2;rr(12,12,150,34,10);cx.fill();cx.stroke();
-  cx.fillStyle="#2b2340";cx.font='700 14px "Zen Kaku Gothic New",sans-serif';cx.textAlign="left";cx.textBaseline="middle";cx.fillText("やる気",22,29);
-  for(let i=0;i<3;i++)heart(92+i*24,22,1,i<G.lives);
-  const pw=360,px0=W-pw-16,pr=Math.max(0,Math.min(1,G.cam/G.len));
-  cx.fillStyle="rgba(255,255,255,.85)";rr(px0,18,pw,18,9);cx.fill();cx.stroke();
-  cx.fillStyle="#763e89";rr(px0+3,21,(pw-6)*pr,12,6);cx.fill();
-  cx.fillStyle="#2b2340";cx.font='700 12px "Zen Kaku Gothic New",sans-serif';cx.textAlign="right";cx.fillText(`ゴールまで ${Math.round((1-pr)*100)}%`,px0-8,27)}
+  const hy=FLOOR+20;
+  cx.fillStyle="#2b2340";cx.font='700 14px "Zen Kaku Gothic New",sans-serif';cx.textAlign="left";cx.textBaseline="middle";cx.fillText("ゆとり",16,hy);
+  for(let i=0;i<3;i++)heart(80+i*24,hy-7,1,i<G.lives);
+  const pw=300,px0=W-pw-16,pr=Math.max(0,Math.min(1,G.cam/G.len));
+  cx.strokeStyle="#2b2340";cx.lineWidth=2;cx.fillStyle="rgba(255,255,255,.85)";rr(px0,hy-9,pw,18,9);cx.fill();cx.stroke();
+  cx.fillStyle="#763e89";rr(px0+3,hy-6,(pw-6)*pr,12,6);cx.fill();
+  cx.fillStyle="#2b2340";cx.font='700 12px "Zen Kaku Gothic New",sans-serif';cx.textAlign="right";cx.fillText(`ゴールまで ${Math.round((1-pr)*100)}%`,px0-8,hy)}
 /* flow */
 function showOv(title,text,btns){$("ovT").textContent=title;$("ovP").innerHTML=text;$("ovBtns").innerHTML="";
   btns.forEach(([l,fn,cls])=>{const b=document.createElement("button");b.className="btn "+(cls||"");b.type="button";b.textContent=l;b.onclick=fn;$("ovBtns").appendChild(b)});$("ov").classList.add("show")}
@@ -365,25 +369,25 @@ function saveBest(v){if(v>best){best=v;try{localStorage.setItem(BEST_KEY,best)}c
 const nm=()=>G.me==="ueda"?"ウエダ":"ナガオ";
 function clearStage(){G.run=false;saveBest(G.st+2);say("clear",true);
   if(G.st===ST.length-1){G.st=ST.length;drawSide();
-    return showOv("全ステージ クリア！",`${nm()}、「向上の向こう側」までたどり着きました。<br>……でも、向上しなくてもダメじゃないですよ。たまには休んでください。`,
-      [["もう一度はじめから",()=>start(0,G.me),"red"],shareBtn(`「向上しないとダメですか？」ゲームで${nm()}が全8ステージをクリアしました`)])}
-  showOv(`「${ST[G.st][0]}」クリア！`,`次は STAGE ${G.st+2}「${ST[G.st+1][0]}」。<br>ちょっと速くなります。`,
+    return showOv("定年、おめでとうございます！",`${nm()}、最後まで向上せずに社会人人生を走りきりました。<br>……向上しなくても、ダメじゃなかったですよね。`,
+      [["もう一度、新入社員から",()=>start(0,G.me),"red"],shareBtn(`「向上しないとダメですか？」ゲームで${nm()}が一度も出世せずに定年を迎えました`)])}
+  showOv(`「${ST[G.st][0]}」クリア！`,`次は STAGE ${G.st+2}「${ST[G.st+1][0]}」。<br>社会の要請が、少し強くなります。`,
     [["次のステージへ",()=>start(G.st+1,G.me),"red"],["今日はここまで",()=>quit()]])}
 function fail(){G.run=false;
-  showOv("やる気が、尽きました。",`STAGE ${G.st+1}「${ST[G.st][0]}」で今日はおしまい。<br>向上しなくても、ダメじゃない。また明日。`,
-    [["このステージからもう一度",()=>start(G.st,G.me),"red"],["はじめから",()=>start(0,G.me)],shareBtn(`「向上しないとダメですか？」ゲームで${nm()}が STAGE ${G.st+1}「${ST[G.st][0]}」まで向上しました`)])}
-function quit(){const n=G.st+1;showOv("おつかれさまでした",`STAGE ${n}「${ST[n-1][0]}」までクリア。<br>無理せず、また来てください。`,
-  [["続きから",()=>start(n,G.me),"red"],shareBtn(`「向上しないとダメですか？」ゲームで${nm()}が STAGE ${n}「${ST[n-1][0]}」までクリアしました`)])}
-function start(st,me){G.st=st;G.me=me;G.y=170;G.vy=0;G.cam=0;G.lives=3;G.inv=0;G.flap=0;G.t=0;G.passed=0;G.puffs=[];build();G.run=true;
+  showOv("向上、してしまいました。",`STAGE ${G.st+1}「${ST[G.st][0]}」で、社会の期待に押し上げられました。<br>それもまた人生。また明日。`,
+    [["このステージからもう一度",()=>start(G.st,G.me),"red"],["はじめから",()=>start(0,G.me)],shareBtn(`「向上しないとダメですか？」ゲームで${nm()}が STAGE ${G.st+1}「${ST[G.st][0]}」で向上してしまいました`)])}
+function quit(){const n=G.st+1;showOv("おつかれさまでした",`STAGE ${n}「${ST[n-1][0]}」まで、向上せずにすみました。<br>無理せず、また来てください。`,
+  [["続きから",()=>start(n,G.me),"red"],shareBtn(`「向上しないとダメですか？」ゲームで${nm()}が STAGE ${n}「${ST[n-1][0]}」まで向上せずにすみました`)])}
+function start(st,me){G.st=st;G.me=me;G.y=300;G.vy=0;G.cam=0;G.lives=3;G.inv=0;G.flap=0;G.t=0;G.passed=0;G.puffs=[];build();G.run=true;
   $("ov").classList.remove("show");drawHead();say("start",true)}
 function title(){const b=[["ウエダで始める",()=>start(0,"ueda"),"red"],["ナガオで始める",()=>start(0,"nagao"),"pur"]];
   if(best>1&&best<=8)b.push([`STAGE ${best} から`,()=>start(best-1,G.me)]);
-  showOv("向上、してみますか？","放っておくと、やる気は斜め下へ落ちていきます。<br>ボタンで持ち上げて障害物を越え、旗を目指してください。",b)}
+  showOv("向上しないで、いられますか？","放っておくと、社会の要請で人はどんどん上へ向上していきます。<br>「向上しない！」で踏みとどまり、研修や資格試験をよけて旗を目指してください。",b)}
 let last=0;
 function loop(ts){const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;if(G.run)update(dt);draw();requestAnimationFrame(loop)}
 $("hit").addEventListener("pointerdown",e=>{e.preventDefault();lift()});
 cv.addEventListener("pointerdown",e=>{e.preventDefault();lift()});
-document.addEventListener("keydown",e=>{if(!G.run||!["Space","ArrowUp"].includes(e.code))return;
+document.addEventListener("keydown",e=>{if(!G.run||!["Space","ArrowDown"].includes(e.code))return;
   const r=$("board").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.preventDefault();if(!e.repeat)lift()});
 fit();build();drawHead();title();requestAnimationFrame(loop);
 </script>
