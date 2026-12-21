@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>向上しないとダメですか？ ～東京⇄広島ビジネスパーソンのたわごと～</title>
+<meta name="description" content="広島FMのポッドキャスト「向上しないとダメですか？」のホームページ。落ちていくやる気と戦いながらスキルを上げるミニゲーム付き。">
+<meta property="og:title" content="向上しないとダメですか？">
+<meta property="og:description" content="自己肯定感低めのウエダと、比較的楽観主義なナガオのたわごトーク。">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#fff8b0;--y2:#fffbd6;--lav:#c0c6ec;--lav2:#dfe2f6;--red:#f53636;--pur:#763e89;--ink:#2b2340;--sub:#5d5577;--w:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--y);line-height:1.75}
+a{color:inherit}
+.disp{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;letter-spacing:.02em}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,248,176,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;white-space:nowrap}
+nav .brand img{width:34px;height:34px;border-radius:8px;border:2px solid var(--ink)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-weight:700;font-size:14px}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--red)}
+@media(max-width:720px){nav ul{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--y)}
+.blob{position:absolute;border-radius:46% 54% 60% 40%/50% 42% 58% 50%;background:var(--lav);z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:44px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero .art{width:100%;height:auto;border-radius:22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg);display:block}
+.hero h1{margin:0;font-size:clamp(34px,5.2vw,58px);line-height:1.15;color:var(--red);transform:skewY(-6deg) rotate(-2deg);transform-origin:left;-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--w),-2px -2px 0 var(--w),2px -2px 0 var(--w),-2px 2px 0 var(--w)}
+.hero .sub{display:inline-block;margin:22px 0 8px;font-weight:900;color:var(--red);font-size:17px;transform:skewY(-6deg) rotate(-2deg)}
+.hero p.desc{margin:10px 0 22px;max-width:540px}
+.listen{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--w);font-weight:900;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn .dot{width:12px;height:12px;border-radius:50%}
+.btn.red{background:var(--red);color:var(--w)}
+.btn.pur{background:var(--pur);color:var(--w)}
+.sublinks{margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:700}
+.sublinks a{text-decoration:none;border-bottom:2px solid var(--lav)}
+.sublinks a:hover{border-color:var(--red)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:30px;padding-top:30px}.hero .art{max-width:330px;margin:0 auto}}
+/* sections */
+section{padding:72px 0}
+section h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 6px;line-height:1.3}
+section h2 .q{color:var(--red)}
+.lead{margin:0 0 28px;color:var(--sub);font-weight:700}
+#game{background:var(--lav2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:860px){.game{grid-template-columns:1fr}}
+.board{background:var(--w);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.stagehead .no{font-size:13px;font-weight:900;color:var(--pur)}
+.stagehead .name{font-size:clamp(20px,3vw,28px);line-height:1.25;color:var(--red)}
+.stagehead .hint{font-size:13px;color:var(--sub);font-weight:700}
+.combo{font-weight:900;color:var(--pur);font-size:14px;text-align:right;min-width:80px}
+.combo b{font-size:26px;display:block;line-height:1}
+.meter{margin:10px 0}
+.meter .lab{display:flex;justify-content:space-between;font-weight:900;font-size:13px}
+.meter .bar{height:18px;border:2px solid var(--ink);border-radius:999px;background:#f3f1f8;overflow:hidden;margin-top:3px}
+.meter .fill{height:100%;width:50%;border-radius:999px;transition:width .12s linear}
+#motFill{background:linear-gradient(90deg,#ff8a5c,var(--red))}
+#motFill.low{animation:blinkbar .5s steps(2) infinite}
+@keyframes blinkbar{50%{opacity:.35}}
+#skFill{background:linear-gradient(90deg,#a06ab4,var(--pur))}
+.timing{position:relative;height:74px;margin:22px 0 10px;border:3px solid var(--ink);border-radius:16px;background:repeating-linear-gradient(90deg,#f6f4fb 0 18px,#eeebf6 18px 36px);cursor:pointer}
+.zone{position:absolute;top:0;bottom:0;background:var(--y);border-left:2px dashed var(--ink);border-right:2px dashed var(--ink)}
+.zone .perfect{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);background:#ffd84a}
+.cursor{position:absolute;top:-12px;bottom:-12px;width:6px;margin-left:-3px;background:var(--red);border-radius:3px;box-shadow:0 0 0 2px var(--w)}
+.cursor::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--red)}
+.pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:34px;pointer-events:none;opacity:0;white-space:nowrap}
+.pop.show{animation:pop .7s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
+.hitbtn{width:100%;margin-top:14px;padding:18px;font-size:24px;border-radius:16px;border:3px solid var(--ink);background:var(--red);color:var(--w);box-shadow:5px 5px 0 var(--ink);cursor:pointer}
+.hitbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.keyhint{text-align:center;font-size:12px;color:var(--sub);margin-top:8px;font-weight:700}
+.talk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;min-height:58px}
+.talk .who{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--w)}
+.who.ueda{background:var(--red)}
+.who.nagao{background:var(--pur)}
+.talk .say{background:var(--y2);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px;position:relative}
+.tempt{position:absolute;right:22px;bottom:30px;background:var(--ink);color:var(--y);padding:6px 12px;border-radius:10px;font-weight:900;font-size:13px;opacity:0;transform:translateY(-8px);transition:.25s;pointer-events:none;z-index:3}
+.tempt.show{opacity:1;transform:none}
+.overlay{position:absolute;inset:0;background:rgba(255,248,176,.96);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;z-index:5}
+.overlay.show{display:flex}
+.overlay h3{margin:0 0 6px;font-size:clamp(24px,4vw,36px);line-height:1.3;color:var(--red)}
+.overlay p{margin:6px 0 18px;max-width:440px;font-weight:700}
+.overlay .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+/* side: stairs */
+.side{background:var(--w);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:18px}
+.side h3{margin:0 0 10px;font-size:16px}
+.stairs{display:flex;align-items:flex-end;gap:4px;height:150px;margin-bottom:14px}
+.stairs div{flex:1;background:var(--lav2);border:2px solid var(--ink);border-radius:6px 6px 0 0;position:relative}
+.stairs div.done{background:var(--lav)}
+.stairs div.now{background:var(--red)}
+.stairs div.now::after{content:"▼";position:absolute;top:-22px;left:50%;transform:translateX(-50%);color:var(--red);font-size:14px}
+.stlist{list-style:none;margin:0;padding:0;font-size:13px;font-weight:700}
+.stlist li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #d8d4e6;color:#9c96b0}
+.stlist li.done{color:var(--ink)}
+.stlist li.now{color:var(--red)}
+.stlist li span:first-child{width:22px;flex:none}
+.best{margin-top:12px;font-size:13px;font-weight:900;color:var(--pur)}
+/* about */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.fact{background:var(--w);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 var(--ink)}
+.fact small{display:block;color:var(--sub);font-weight:700}
+.fact b{font-size:20px}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.person{display:flex;gap:16px;align-items:center;background:var(--w);border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:4px 4px 0 var(--ink)}
+.person .av{flex:none;width:74px;height:74px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;color:var(--w);font-size:24px}
+.person h3{margin:0;font-size:20px}
+.person p{margin:4px 0 0;font-size:14px}
+.person .from{font-size:12px;font-weight:900;color:var(--sub)}
+@media(max-width:720px){.facts{grid-template-columns:1fr}.cast{grid-template-columns:1fr}}
+/* episodes */
+#episodes{background:var(--y2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.eps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.eps{grid-template-columns:1fr}}
+.ep{display:block;text-decoration:none;background:var(--w);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s}
+.ep:hover{transform:translate(-2px,-2px)}
+.ep .meta{font-size:12px;font-weight:900;color:var(--sub);display:flex;gap:10px}
+.ep .meta .n{color:var(--w);background:var(--pur);padding:0 8px;border-radius:6px}
+.ep h3{margin:4px 0 6px;font-size:17px;line-height:1.4;color:var(--red)}
+.ep p{margin:0;font-size:13px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);margin-top:14px}
+/* mail */
+.mailbox{background:var(--pur);color:var(--w);border:3px solid var(--ink);border-radius:22px;padding:30px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.mailbox h2{color:var(--y)}
+.mailbox p{margin:6px 0 0;max-width:520px}
+footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--sub);font-weight:700}
+footer small{display:block;margin-top:4px;font-weight:500}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="">向上しないとダメですか？</a>
+  <ul><li><a href="#listen">聴く</a></li><li><a href="#game">ゲーム</a></li><li><a href="#about">番組について</a></li><li><a href="#episodes">エピソード</a></li><li><a href="#mail">おたより</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="blob" style="width:520px;height:420px;left:-160px;bottom:-140px"></div>
+  <div class="blob" style="width:360px;height:300px;right:-110px;top:-120px"></div>
+  <div class="wrap" id="listen">
+    <img class="art" src="logo.jpg" alt="向上しないとダメですか？ ～東京⇄広島ビジネスパーソンのたわごと～" width="720" height="720">
+    <div>
+      <h1 class="disp">向上しないと<br>ダメですか？</h1>
+      <span class="sub">～東京⇄広島ビジネスパーソンのたわごと～</span>
+      <p class="desc">広島の会社で働く自己肯定感低めの営業部員ウエダと、同じ会社の東京支社で働く比較的楽観主義な営業部員ナガオ。2人が日々の出来事から、それとなく生きるヒントを見つけていくたわごトーク番組です。</p>
+      <div class="listen">
+        <a class="btn" href="https://radiko.jp/podcast/channels/85a652f0-53be-44aa-9888-e641736d608c" target="_blank" rel="noopener"><span class="dot" style="background:#00a7e9"></span>radiko で聴く</a>
+        <a class="btn" href="https://open.spotify.com/show/5iO7QDXVHQp7O3sviVqXw6" target="_blank" rel="noopener"><span class="dot" style="background:#1db954"></span>Spotify</a>
+        <a class="btn" href="https://podcasts.apple.com/jp/podcast/id1813106111" target="_blank" rel="noopener"><span class="dot" style="background:#a855f7"></span>Apple Podcasts</a>
+      </div>
+      <div class="sublinks">
+        <a href="https://listen.style/p/kojoushinai" target="_blank" rel="noopener">LISTEN（文字起こし）</a>
+        <a href="https://feed.sonicbowl.cloud/rss/7e67e327-cd71-4089-a9bf-8d357915e631/" target="_blank" rel="noopener">RSS</a>
+        <a href="https://x.com/search?q=%23%E5%90%91%E4%B8%8A%E3%81%97%E3%81%AA%E3%81%84" target="_blank" rel="noopener">X で #向上しない を見る</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="game">
+  <div class="wrap">
+    <h2 class="disp">やる気、<span class="q">キープしないとダメですか？</span></h2>
+    <p class="lead">やる気は放っておくとどんどん下がります。黄色いゾーンでボタンを押してやる気を保ち、スキルを満タンにすると次のステージへ。全8ステージ。</p>
+    <div class="game">
+      <div class="board" id="board">
+        <div class="tempt" id="tempt"></div>
+        <div class="stagehead">
+          <div><div class="no" id="stNo">STAGE 1 / 8</div><div class="name disp" id="stName">二度寝しない</div><div class="hint" id="stHint"></div></div>
+          <div class="combo"><b id="combo">0</b>COMBO</div>
+        </div>
+        <div class="meter"><div class="lab"><span>やる気</span><span id="motTxt">60</span></div><div class="bar"><div class="fill" id="motFill"></div></div></div>
+        <div class="meter"><div class="lab"><span>スキル</span><span id="skTxt">0%</span></div><div class="bar"><div class="fill" id="skFill"></div></div></div>
+        <div class="timing" id="timing"><div class="zone" id="zone"><div class="perfect" id="perfect"></div></div><div class="cursor" id="cursor"></div><div class="pop disp" id="pop"></div></div>
+        <button class="hitbtn disp" id="hit" type="button">ここだ！</button>
+        <div class="keyhint">スペースキー・バーをタップでも押せます</div>
+        <div class="talk"><div class="who nagao" id="who">ナガオ</div><div class="say" id="say">やる気、出していきましょう！</div></div>
+        <div class="overlay show" id="ov">
+          <h3 class="disp" id="ovT">向上、してみますか？</h3>
+          <p id="ovP">黄色いゾーンに赤い線が来たらボタン。真ん中の濃い所ならパーフェクト。<br>やる気がゼロになったら、今日はおしまい。</p>
+          <div class="row" id="ovBtns"></div>
+        </div>
+      </div>
+      <aside class="side">
+        <h3>向上の階段</h3>
+        <div class="stairs" id="stairs"></div>
+        <ul class="stlist" id="stlist"></ul>
+        <div class="best" id="best"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="disp">番組について</h2>
+    <p class="lead">広島FM がお届けするポッドキャスト。広島と東京、離れて働く同じ会社の営業部員2人のたわごとです。</p>
+    <div class="facts">
+      <div class="fact"><small>配信</small><b>毎週火曜 0時</b></div>
+      <div class="fact"><small>1回の長さ</small><b>30分前後</b></div>
+      <div class="fact"><small>エピソード</small><b>#85 まで</b><small>2026年12月時点</small></div>
+    </div>
+    <div class="cast">
+      <div class="person"><div class="av disp" style="background:var(--red)">ウ</div><div><span class="from">広島から</span><h3>ウエダ</h3><p>広島の会社で働く営業部員。自己肯定感は低め。</p></div></div>
+      <div class="person"><div class="av disp" style="background:var(--pur)">ナ</div><div><span class="from">東京から</span><h3>ナガオ</h3><p>同じ会社の東京支社で働く営業部員。比較的楽観主義。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="episodes">
+  <div class="wrap">
+    <h2 class="disp">最近のエピソード</h2>
+    <p class="lead">気になる回からどうぞ。</p>
+    <div class="eps" id="eps"></div>
+    <p class="note">2026年12月21日時点の配信一覧より。ほかの回は各アプリで聴けます。</p>
+  </div>
+</section>
+
+<section id="mail">
+  <div class="wrap">
+    <div class="mailbox">
+      <div>
+        <h2 class="disp">おたより募集中</h2>
+        <p>番組の感想やコメントは「#向上しない」をつけて X にポストしてくれると嬉しいです。メッセージフォームからも送れます。</p>
+      </div>
+      <div class="listen">
+        <a class="btn" href="https://forms.gle/Ni3vGbquYTxoMSPK8" target="_blank" rel="noopener">メッセージフォーム</a>
+        <a class="btn" href="https://x.com/search?q=%23%E5%90%91%E4%B8%8A%E3%81%97%E3%81%AA%E3%81%84" target="_blank" rel="noopener">#向上しない</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  向上しないとダメですか？ ～東京⇄広島ビジネスパーソンのたわごと～ ／ 広島FM
+  <small>このページは番組の非公式なお遊びページです。</small>
+</footer>
+
+<script>
+const EPS=[["#85", "もやもやソワソワしちゃダメですか？", "2026-12-15", "29分", "Xのコメント紹介/髪を切る時にカラムーチョ?/美味しいお土産/大学時代の思い出/返事がないとソワソワ/忘年会の連絡だったら/今年最後の配信に向けて、12月29日にやってほしいこと", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/f3286dab-e11e-48bc-b759-414605d1fcb5/"], ["#84", "歌詞に集中しすぎちゃダメですか？", "2026-12-08", "31分", "アウターがほとんどない/冬の朝の空気が好き/スキマスイッチ「冬の口笛」/tomoo「ベーコンエピ」の歌詞/髭男「ゼロのままでいられたら」/サンボマスター「花束」/好きな歌詞", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/a2c3bc38-3d21-4a4d-b864-8f6e8e0738b2/"], ["#83", "ランチいつも一緒じゃだめですか？", "2026-12-01", "32分", "せいろブーム？/胸やけ胃もたれする年齢に/ランチいつも一緒じゃダメ？/コンビニの新商品は火曜日/丸亀製麺が値下げ/マックの390円セット/チーチーダブチ好きなシーズンバーガー", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/fade6e8d-73e7-4f7e-b9db-e4dfbc21ccef/"], ["#82", "改めて仕事の仕方教えてもらっちゃダメですか？", "2026-11-24", "31分", "Xのコメント紹介/広島弁を武器に/恋リア/ゲストのブッキングが苦手/先輩はプレゼンがうまい？/忘年会コーディネイター改めて聞いてみたいこと", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/bc9dffdc-4ee4-40d7-a89b-830d12b465c1/"], ["#81", "反省しちゃダメですか？", "2026-11-17", "28分", "2026年を振り返って/盲腸手術の最新トレンド/なりたくない自分像/「大人になったな」と思ったこと", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/c9dfe496-794d-423f-8673-c85fa45eb8c5/"], ["#80", "苦手な人への対処、苦手じゃダメですか？", "2026-11-10", "33分", "クールビズどこいった？/AI、AI言ってる人苦手/苦手な人と相手にそれを感じさせず上手にやり取りできる人すごいな/", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/7c125477-4b9d-416d-a667-5dd03b871e83/"], ["#79", "美容院での過ごし方、質問しちゃダメですか？", "2026-11-03", "27分", "またVIVANTの話/美容室での過ごし方/美容師さんに負担をかける/喋るか喋らないか/眠くなった時の応対/美容室でエネルギー補給", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/57173888-afd8-4327-acc3-03aaebf91db6/"], ["#78", "途中でX回にしちゃダメですか？", "2026-10-27", "39分", "ナガオ広島に帰ってきてます/Xのコメント紹介/バンドをやるならドリンカー/タバスコのリキュールは美味しい/放送委員会の思い出/1月22日はウエダの誕生日/「人間関係はヤスリ」の真意/", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/c9f0342f-1f4b-474f-86c3-0d263365efe7/episode/ff032841-1b89-4908-92cb-51dfeac01c3b/"]];
+const $=id=>document.getElementById(id);
+$("eps").innerHTML=EPS.map(([n,t,d,len,topics,url])=>`<a class="ep" href="${url}" target="_blank" rel="noopener"><div class="meta"><span class="n">${n}</span><span>${d.replace(/-/g,".")}</span><span>${len}</span></div><h3>${t}</h3><p>${topics.replace(/\//g," / ")}</p></a>`).join("");
+
+/* ---------- game ---------- */
+// [name, hint, speed(width/sec), zone half-width, perfect ratio, decay/sec, gain]
+const ST=[
+ ["二度寝しない","まずは布団から出るところから",.55,.17,.35,4,17],
+ ["メールを返す","未読が増える前に",.68,.15,.33,5,15],
+ ["会議でひとこと言う","黙っていれば終わる。でも…",.8,.13,.32,6,14],
+ ["企画書を書く","白紙のパワポとにらめっこ",.92,.115,.3,7,13],
+ ["プレゼンする","噛んでも気にしない",1.05,.1,.3,8,12],
+ ["飛び込み営業","広島弁を武器に",1.18,.09,.28,9,11],
+ ["忘年会の幹事","店選びから乾杯の挨拶まで",1.3,.08,.27,10,10],
+ ["向上の向こう側へ","ここまで来たら、あと少し",1.45,.07,.25,11,9]];
+const TEMPT=["スマホが光った","カラムーチョが食べたい","昼寝したい","Xを見てしまう","ドラマの続きが気になる","せいろで何か蒸したい","丸亀製麺に行きたい"];
+const LINES={
+ perfect:[["nagao","いいじゃないですか！"],["nagao","それ、向上してますよ"],["ueda","…え、今できた？"],["nagao","天才じゃないですか"]],
+ good:[["nagao","いい感じです"],["ueda","まあ、悪くはないね"],["nagao","その調子その調子"],["ueda","ちょっとずつね"]],
+ miss:[["ueda","まあ、こんなもんよ"],["nagao","大丈夫です、次いきましょう"],["ueda","向上しないとダメ…？"],["nagao","ドンマイです！"]],
+ low:[["ueda","もう帰ってもええ？"],["nagao","ウエダさん、まだいけます！"],["ueda","今日はもう十分がんばったよ"]],
+ tempt:[["ueda","それは…しょうがないよね"],["nagao","誘惑に負けちゃダメですよ"]],
+ clear:[["nagao","ステージクリアです！"],["ueda","え、向上しとるじゃん…"]]};
+const G={st:0,mot:60,sk:0,p:0,dir:1,c:.5,run:false,combo:0,tempt:0,nextT:0,t:0,lastLine:0,rot:{}};
+const BEST_KEY="kojo-best";
+let best=0;try{best=+localStorage.getItem(BEST_KEY)||0}catch(e){}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function say(kind,force){
+  const now=performance.now();if(!force&&now-G.lastLine<900)return;G.lastLine=now;
+  const [w,t]=pick(LINES[kind]);const who=$("who");who.className="who "+w;who.textContent=w==="ueda"?"ウエダ":"ナガオ";$("say").textContent=t}
+function placeZone(){const w=ST[G.st][3];G.c=w+.04+Math.random()*(1-2*w-.08);
+  $("zone").style.left=(G.c-w)*100+"%";$("zone").style.width=w*200+"%";$("perfect").style.width=ST[G.st][4]*100+"%"}
+function drawSide(){
+  $("stairs").innerHTML=ST.map((s,i)=>`<div class="${i<G.st?"done":i===G.st?"now":""}" style="height:${18+i*11}%"></div>`).join("");
+  $("stlist").innerHTML=ST.map((s,i)=>`<li class="${i<G.st?"done":i===G.st?"now":""}"><span>${i<G.st?"✓":i+1}</span><span>${s[0]}</span></li>`).join("");
+  $("best").textContent=best?`これまでの最高：STAGE ${Math.min(best,8)}${best>8?"（全クリア）":""}`:""}
+function drawStage(){const s=ST[G.st];$("stNo").textContent=`STAGE ${G.st+1} / ${ST.length}`;$("stName").textContent=s[0];$("stHint").textContent=s[1];placeZone();drawSide()}
+function drawMeters(){
+  $("motFill").style.width=Math.max(0,G.mot)+"%";$("motTxt").textContent=Math.max(0,Math.round(G.mot));
+  $("motFill").classList.toggle("low",G.mot<25);
+  $("skFill").style.width=G.sk+"%";$("skTxt").textContent=Math.round(G.sk)+"%";$("combo").textContent=G.combo}
+function popText(t,col){const p=$("pop");p.textContent=t;p.style.color=col;p.classList.remove("show");void p.offsetWidth;p.classList.add("show")}
+function hit(){
+  if(!G.run)return;
+  const s=ST[G.st],w=s[3],d=Math.abs(G.p-G.c);
+  if(d<=w*s[4]){G.combo++;G.mot=Math.min(100,G.mot+18);G.sk+=s[6]*1.6*(G.combo>=3?1.25:1);popText("PERFECT!","#f53636");say("perfect")}
+  else if(d<=w){G.combo++;G.mot=Math.min(100,G.mot+10);G.sk+=s[6]*(G.combo>=3?1.25:1);popText("GOOD","#763e89");say("good")}
+  else{G.combo=0;G.mot-=12;G.sk=Math.max(0,G.sk-4);popText("MISS…","#5d5577");say("miss",true)}
+  if(G.sk>=100){G.sk=100;drawMeters();return clearStage()}
+  placeZone();drawMeters();if(G.mot<=0)fail()}
+function showOv(title,text,btns){$("ovT").textContent=title;$("ovP").innerHTML=text;
+  $("ovBtns").innerHTML="";btns.forEach(([l,fn,cls])=>{const b=document.createElement("button");b.className="btn "+(cls||"");b.type="button";b.textContent=l;b.onclick=fn;$("ovBtns").appendChild(b)});
+  $("ov").classList.add("show")}
+function shareBtn(text){return["結果を X にポスト",()=>{const u="https://x.com/intent/post?text="+encodeURIComponent(text+" #向上しない")+(location.protocol.startsWith("http")&&self===top?"&url="+encodeURIComponent(location.href.split("#")[0]):"");window.open(u,"_blank","noopener")},"pur"]}
+function saveBest(v){if(v>best){best=v;try{localStorage.setItem(BEST_KEY,best)}catch(e){}}}
+function clearStage(){
+  G.run=false;saveBest(G.st+2);say("clear",true);
+  if(G.st===ST.length-1){G.st=ST.length;drawSide();
+    return showOv("全ステージ クリア！","「向上の向こう側」までたどり着きました。<br>……でも、向上しなくてもダメじゃないですよ。たまには休んでください。",
+      [["もう一度はじめから",()=>start(0),"red"],shareBtn("「向上しないとダメですか？」ゲームで全8ステージをクリアしました")])}
+  showOv(`「${ST[G.st][0]}」クリア！`,`次は STAGE ${G.st+2}「${ST[G.st+1][0]}」。<br>ちょっとむずかしくなります。`,
+    [["次のステージへ",()=>start(G.st+1),"red"],["今日はここまでにする",()=>quit()]])}
+function fail(){
+  G.run=false;G.mot=0;drawMeters();
+  showOv("やる気が、ゼロに。",`STAGE ${G.st+1}「${ST[G.st][0]}」で今日はおしまい。<br>向上しなくても、ダメじゃない。また明日。`,
+    [["このステージからもう一度",()=>start(G.st),"red"],["はじめから",()=>start(0)],shareBtn(`「向上しないとダメですか？」ゲームで STAGE ${G.st+1}「${ST[G.st][0]}」まで向上しました`)])}
+function quit(){const n=G.st+1;showOv("おつかれさまでした",`STAGE ${n}「${ST[n-1][0]}」までクリア。<br>無理せず、また来てください。`,
+  [["続きから",()=>start(n),"red"],shareBtn(`「向上しないとダメですか？」ゲームで STAGE ${n}「${ST[n-1][0]}」までクリアしました`)])}
+function start(st){G.st=st;G.mot=60;G.sk=0;G.combo=0;G.p=0;G.dir=1;G.tempt=0;G.nextT=4+Math.random()*4;G.run=true;
+  $("ov").classList.remove("show");$("tempt").classList.remove("show");drawStage();drawMeters();say(st===0?"good":"perfect",true)}
+let last=0,lowSaid=0;
+function loop(ts){
+  const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  if(G.run){const s=ST[G.st];
+    G.p+=G.dir*s[2]*dt;if(G.p>1){G.p=2-G.p;G.dir=-1}if(G.p<0){G.p=-G.p;G.dir=1}
+    let decay=s[5];
+    if(G.st>=1){G.nextT-=dt;if(G.nextT<=0&&G.tempt<=0){G.tempt=3;$("tempt").textContent="誘惑："+pick(TEMPT);$("tempt").classList.add("show");say("tempt",true)}}
+    if(G.tempt>0){decay*=2.2;G.tempt-=dt;if(G.tempt<=0){$("tempt").classList.remove("show");G.nextT=6+Math.random()*6}}
+    G.mot-=decay*dt;
+    if(G.mot<25&&ts-lowSaid>4000){lowSaid=ts;say("low",true)}
+    if(G.mot<=0)fail();
+    $("cursor").style.left=G.p*100+"%";drawMeters()}
+  requestAnimationFrame(loop)}
+$("hit").addEventListener("pointerdown",e=>{e.preventDefault();hit()});
+$("timing").addEventListener("pointerdown",e=>{e.preventDefault();hit()});
+document.addEventListener("keydown",e=>{
+  if(e.code!=="Space"&&e.code!=="Enter")return;
+  const r=$("board").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(G.run){e.preventDefault();if(!e.repeat)hit()}});
+drawStage();drawMeters();$("cursor").style.left="0%";
+showOv("向上、してみますか？","黄色いゾーンに赤い線が来たらボタン。真ん中の濃い所ならパーフェクト。<br>やる気がゼロになったら、今日はおしまい。",
+  [["はじめる",()=>start(0),"red"]].concat(best>1&&best<=8?[[`STAGE ${best} から`,()=>start(best-1)]]:[]));
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
