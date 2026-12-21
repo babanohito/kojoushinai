@@ -246,7 +246,7 @@ const LOW=["締め切り","月曜日","定例会議","未読メール","残業",
 const HIGH=["スマホ","カラムーチョ","昼寝","Ｘ","ドラマ","せいろ","二度寝","丸亀製麺"];
 const LINES={
  nagao:{start:["ウエダさん、いきましょう！","やる気、持ち上げていきましょう！"],pass:["いいじゃないですか！","その調子です！","飛んでますよ！","向上してますね"],hit:["ドンマイです！","大丈夫、次いきましょう","痛っ…でもまだいけます"],coffee:["コーヒーどうぞ！","ひと息つきましょう"],low:["まだいけますって！","あとちょっとです！"],clear:["クリアです！向上してますよ","さすがです！"]},
- ueda:{start:["まあ、ぼちぼちいこうや","無理せんでええけえね"],pass:["やるじゃん","ええ感じよ","飛んどるねえ","すごいね"],hit:["あー、そういう日もあるよね","痛そう…","まあ、こんなもんよ"],coffee:["コーヒー飲みんさい","ちょっと休も"],low:["無理せんでええよ","もう帰ってもええんよ？"],clear:["クリアじゃん…すごいね","向上しとるじゃん"]}};
+ ueda:{start:["ぼちぼちいきんさい","無理せんでええけえね","まあ、やってみんさいや"],pass:["やるじゃん！ぶちすごいね","ええ感じじゃん","飛んどる飛んどる！","ほんまにすごいわ"],hit:["あー、そういう日もあるけえ","痛かったじゃろ…","まあ、気にしんさんな"],coffee:["コーヒー飲みんさい","ちょっと休んでいきんさい"],low:["無理せんでええんよ","もう帰ってもええんじゃない？","たいぎいよね、わかるよ"],clear:["クリアじゃん！ぶちすごいわ","向上しとるじゃん…ええなあ"]}};
 const cv=$("cv"),cx=cv.getContext("2d");
 const G={st:0,run:false,me:"ueda",y:170,vy:0,cam:0,lives:3,inv:0,flap:0,obs:[],items:[],puffs:[],passed:0,t:0,len:2300};
 const BEST_KEY="kojo-best";
@@ -291,21 +291,29 @@ function heart(x,y,s,on){cx.save();cx.translate(x,y);cx.scale(s,s);cx.beginPath(
   cx.fillStyle=on?"#f53636":"#e5e1ef";cx.fill();cx.lineWidth=2/s;cx.strokeStyle="#2b2340";cx.stroke();cx.restore()}
 function person(x,y,ang,me,flap,blink){
   if(blink&&Math.floor(G.t*14)%2)return;
-  const tie=me==="ueda"?"#f53636":"#763e89";cx.save();cx.translate(x,y);cx.rotate(ang);cx.scale(1.35,1.35);cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#2b2340";cx.lineWidth=3;
+  const U=me==="ueda";cx.save();cx.translate(x,y);cx.rotate(ang);cx.scale(1.35,1.35);cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#2b2340";cx.lineWidth=3;
+  // long blonde hair behind (Ueda)
+  if(U){cx.fillStyle="#f2c94c";cx.beginPath();cx.moveTo(-10,-28);cx.quadraticCurveTo(-17,-14,-15,-1);cx.quadraticCurveTo(-8,3,-1,-3);cx.lineTo(4,-20);cx.closePath();cx.fill();cx.lineWidth=2;cx.stroke();cx.lineWidth=3}
   // legs (trailing behind, falling pose)
-  cx.beginPath();cx.moveTo(-4,12);cx.lineTo(-14,26);cx.moveTo(4,12);cx.lineTo(-2,28);cx.stroke();
+  if(U){cx.strokeStyle="#2b2340";cx.lineWidth=6;cx.beginPath();cx.moveTo(-4,12);cx.lineTo(-14,26);cx.moveTo(4,12);cx.lineTo(-2,28);cx.stroke();cx.strokeStyle="#4a6fa5";cx.lineWidth=3.5;cx.stroke();cx.strokeStyle="#2b2340";cx.lineWidth=3}
+  else{cx.beginPath();cx.moveTo(-4,12);cx.lineTo(-14,26);cx.moveTo(4,12);cx.lineTo(-2,28);cx.stroke()}
   // arms
   cx.beginPath();if(flap>0){cx.moveTo(-6,-4);cx.lineTo(-14,-22);cx.moveTo(6,-4);cx.lineTo(12,-22)}else{cx.moveTo(-6,-2);cx.lineTo(-18,6);cx.moveTo(6,-2);cx.lineTo(16,-10)}cx.stroke();
-  // briefcase
-  const bx=flap>0?14:18,by=flap>0?-30:-16;cx.fillStyle="#97673a";rr(bx-8,by,16,12,2);cx.fill();cx.stroke();
+  // bag: tote (Ueda) / briefcase (Nagao)
+  const bx=flap>0?14:18,by=flap>0?-30:-16;
+  if(U){cx.lineWidth=2;cx.beginPath();cx.arc(bx,by+2,5,Math.PI,0);cx.stroke();cx.fillStyle="#fff";cx.beginPath();cx.moveTo(bx-8,by+2);cx.lineTo(bx+8,by+2);cx.lineTo(bx+6,by+16);cx.lineTo(bx-6,by+16);cx.closePath();cx.fill();cx.stroke();cx.fillStyle="#f53636";cx.fillRect(bx-4,by+7,8,3);cx.lineWidth=3}
+  else{cx.fillStyle="#97673a";rr(bx-8,by,16,12,2);cx.fill();cx.stroke()}
   // body
-  cx.fillStyle="#3c3556";rr(-9,-8,18,22,5);cx.fill();cx.stroke();
-  cx.fillStyle="#fff";cx.beginPath();cx.moveTo(-4,-8);cx.lineTo(0,0);cx.lineTo(4,-8);cx.fill();
-  cx.fillStyle=tie;cx.beginPath();cx.moveTo(0,-6);cx.lineTo(-3,4);cx.lineTo(0,8);cx.lineTo(3,4);cx.closePath();cx.fill();
+  if(U){cx.fillStyle="#fff";rr(-9,-8,18,22,5);cx.fill();cx.save();cx.clip();cx.fillStyle="#f53636";for(let k=-5;k<14;k+=6)cx.fillRect(-10,k,20,2.6);cx.restore();rr(-9,-8,18,22,5);cx.stroke()}
+  else{cx.fillStyle="#3c3556";rr(-9,-8,18,22,5);cx.fill();cx.stroke();
+    cx.fillStyle="#fff";cx.beginPath();cx.moveTo(-4,-8);cx.lineTo(0,0);cx.lineTo(4,-8);cx.fill();
+    cx.fillStyle="#763e89";cx.beginPath();cx.moveTo(0,-6);cx.lineTo(-3,4);cx.lineTo(0,8);cx.lineTo(3,4);cx.closePath();cx.fill()}
   // head
   cx.fillStyle="#f6d7b0";cx.beginPath();cx.arc(0,-20,11,0,7);cx.fill();cx.stroke();
-  cx.fillStyle="#2b2340";cx.beginPath();cx.arc(0,-22,11,Math.PI*1.05,Math.PI*1.95);cx.fill();
+  cx.fillStyle=U?"#f2c94c":"#2b2340";cx.beginPath();cx.arc(0,-22,11,Math.PI*1.05,Math.PI*1.95);
+  if(U){cx.quadraticCurveTo(8,-23,3,-24);cx.closePath();cx.fill();cx.lineWidth=2;cx.stroke()}else cx.fill();
   cx.fillStyle="#2b2340";cx.beginPath();cx.arc(4,-19,1.6,0,7);cx.fill();
+  if(U){cx.fillStyle="rgba(245,54,54,.35)";cx.beginPath();cx.arc(5,-15,2.4,0,7);cx.fill()}
   cx.beginPath();cx.lineWidth=2;if(flap>0){cx.arc(4,-14,3,0,Math.PI)}else{cx.moveTo(2,-13);cx.lineTo(7,-14)}cx.stroke();
   cx.restore()}
 function vtext(t,x,y0,y1,col){const ch=[...t],fs=Math.min(18,Math.max(11,(y1-y0-8)/ch.length));cx.fillStyle=col;cx.font=`700 ${fs}px "Zen Kaku Gothic New",sans-serif`;cx.textAlign="center";cx.textBaseline="middle";
